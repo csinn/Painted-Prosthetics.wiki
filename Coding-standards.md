@@ -33,7 +33,7 @@ var itemDomain2 = new Domain2.Models.Item();
 - If generic exception is caught, but you can give more detail, throw a custom exception with more detail
 ## Class
 ### Layout
-From top to bottom: nested types, const, properties, fields, properties, constructor, methods.
+From top to bottom: nested types, const, properties, fields, constructor, methods.
 - For same category, static goes above
 - Static above non static
  - abstract above static
