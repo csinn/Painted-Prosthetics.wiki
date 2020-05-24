@@ -1,10 +1,12 @@
-
 # Coding standards
+## Nullable references & C# 8
+We will be using C# 8 and nullable references will be enabled. Therefore, if a reference type is not nullable, don't do a null check.
+We will have strict compilation rules, that it won't even compile in case it's null.
 ## Solution layout
 - Source code is located at `/Src` folder
 - Tests are located at `/Tests` folder
 - Building blocks of solution, that are not infrastructure specific are placed in `/SharedKernel/PaintedProsthetics.SharedKernel.cs`
-- Prefer to organize files modular (no folders for enums, interfaces, exceptions, unless they are truly unrelated to anything and should be shared like that)
+- Prefer to organize files modular (no folders for enums, interfaces, exceptions) (folders for logical parts of software)
 ## Variables & Types
 - Use `var` in all cases, except where it's unclear what the type is
 - Avoid using `dynamic`
@@ -66,6 +68,9 @@ Comments should be kept at minimum. Since code itself says what it does, comment
 - Use `<see cref="ClassName">` for specifying related class or variable name
 - Use xml docs (type `/` 3 times)
 - Use `<inheritdoc/>` for inheriting parent comments
+## Validation
+For simple validation, we will use `DataAnnotations`. 
+If we need complex validation, `FluentValidation` will be used.
 ## Testing
 ### What should be tested?
 - Everything must be either unit tested or integration-testested (or both)
@@ -90,7 +95,7 @@ For example ``Foo`` and ``FooTests``
 - If you have multiple similar facts, consider consolidating that to one theory and multiple parameters
 ### Testing libraries
 - Don't use native assertion library. Use `FluentAssertions`
-- For creating test input, use `AutoFixture`
+- For creating test input, use `AutoFixture`, `AutoData`, `AutoMoq`
 - In many cases with multiple asserts, we do not want to fail after the first assertion failed. In those cases, use `AssertionScope`.
 For example:
 ```cs
