@@ -6,7 +6,22 @@ We will have strict compilation rules, that it won't even compile in case it's n
 - Source code is located at `/Src` folder
 - Tests are located at `/Tests` folder
 - Building blocks of solution, that are not infrastructure specific are placed in `/SharedKernel/PaintedProsthetics.SharedKernel.cs`
-- Prefer to organize files modular (no folders for enums, interfaces, exceptions) (folders for logical parts of software)
+- Prefer to organize files modular (no folders for enums, interfaces, exceptions, unless they are truly unrelated to anything and should be shared like that)
+## Main components of a project
+There are 3 types of projects
+### Domain
+Holds core logic for a solution. Divided into components. Each component holds a folder for models, repositories and services.  
+***Model***:  
+- **Entity**- class with all logic related to managing its' own state without any outside components.  
+- **ValueObject**- class, with all logic for exposing business rules through a few primitives.  
+
+***Repository***- domain services, used for persisting entities. Does not implement persistence itself, just define contracts (interfaces).  
+
+***Services***- business services, used for exposing business logic through easy to use facade. Used for combining multiple repositories + validating relations between different objects.
+### Infrastructure
+Implement domain interfaces that need 3rd party intervention. EF, mailing clients and other...
+### Client
+Consumes domain and injects infrastructure. Either website, webservice or mobile client.
 ## Variables & Types
 - Use `var` in all cases, except where it's unclear what the type is
 - Avoid using `dynamic`
