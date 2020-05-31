@@ -1,5 +1,4 @@
 # All about the project
-Here are the links to all the 
 [Agile workflow](How-To-Agile)  
 [Coding standards](Coding-standards)  
 [Working with backlog](How-To-Backlog)  
