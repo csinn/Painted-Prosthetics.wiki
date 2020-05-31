@@ -7,11 +7,13 @@
 ## Main components of a project
 There are 3 types of projects
 ### Domain
-Holds core logic for a solution. Divided into components. Each component holds a folder for models, repositories and services.
+Holds core logic for a solution. Divided into components. Each component holds a folder for models, repositories and services.  
 ***Model***:  
 - **Entity**- class with all logic related to managing its' own state without any outside components.  
 - **ValueObject**- class, with all logic for exposing business rules through a few primitives.  
+
 ***Repository***- domain services, used for persisting entities. Does not implement persistence itself, just define contracts (interfaces).  
+
 ***Services***- business services, used for exposing business logic through easy to use facade. Used for combining multiple repositories + validating relations between different objects.
 ### Infrastructure
 Implement domain interfaces that need 3rd party intervention. EF, mailing clients and other...
