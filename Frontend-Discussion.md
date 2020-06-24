@@ -11,4 +11,6 @@ I propose that we look at the client server relationship in a way that they are 
 Having things decoupled gives developers options on which tools they want to use.  Like Vim? So be it.  Can't live without VScode? That's all you!
 #### Folder structure
 We could enclose the entire project in a new structure to make it easier to navigate and onboard contributors. The structure I see is having a Client and Server folder as the top level folders of the project.  The Server or Api folder would consist of the C# backend while the Client folder would consist of the frontend.
+#### Deployment
+With the frontend and backend separate, we increase the ways in which we can deploy the application. The backend API (api.paintedprosthetics.com for example) could be hosted in any way, as long as it is accessible by the client.  On the client side, this leaves us options such as deploying the frontend on netlify and placing it behind a cdn. 
 ## Styling
